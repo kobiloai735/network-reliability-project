@@ -184,7 +184,7 @@ def main(seed=2026):
     # (2) reliability from each spectrum
     print("\nTable 2 – R(N;p) (Destruction Spectrum)")
     print(f"{'p':>5} | " + " | ".join(f"{'M=' + str(M):>9}" for M in M_VALUES))
-    print("-" * 41)
+    print(f"{'':>5} | " + " | ".join(f"{'R':>9}" for _ in M_VALUES) + "\n" + "-" * 41)
     for p in P_VALUES:
         print(f"{p:>5} | " + " | ".join(f"{reliability_from_spectrum(spectra[M], p):>9.6f}"
                                         for M in M_VALUES))
@@ -192,7 +192,7 @@ def main(seed=2026):
     # (3) CMC for the same p values
     print("\nTable 3 – R(N;p) (CMC)")
     print(f"{'p':>5} | " + " | ".join(f"{'M=' + str(M):>9}" for M in M_VALUES))
-    print("-" * 41)
+    print(f"{'':>5} | " + " | ".join(f"{'R':>9}" for _ in M_VALUES) + "\n" + "-" * 41)
     for p in P_VALUES:
         print(f"{p:>5} | " + " | ".join(f"{cmc_reliability(p, M, rng):>9.6f}" for M in M_VALUES))
 
@@ -202,7 +202,7 @@ def main(seed=2026):
     r_cmc = [cmc_reliability(p, M, rng) for _ in range(10)]
     print(f"\nTable 4 – R(N; p={p}),  M={M}")
     print(f"{'i':>3} | {'Destruction Spectrum':>21} | {'CMC':>9}")
-    print("-" * 40)
+    print(f"{'':>3} | {'R_i(N; p=0.95)':>21} | {'R_i':>9}" + "\n" + "-" * 40)
     for i, (a, b) in enumerate(zip(r_ds, r_cmc), 1):
         print(f"{i:>3} | {a:>21.8f} | {b:>9.4f}")
     m_ds, s_ds, re_ds = relative_error(r_ds)
