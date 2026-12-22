@@ -105,3 +105,15 @@ python validation/verify_part_b.py      # אופציונלי
 ```
 
 תוצאה מרכזית (טבלה 4, p=0.95, M=1000, עשר חזרות): טעות יחסית 1.74e-04 ב-D-spectrum מול 8.50e-04 ב-CMC.
+
+## חלק ג' – זיהוי צלעות חשובות בעזרת BIM-Spectrum
+
+תיקייה: `part-c-bim-spectrum/`
+
+- `bim_spectrum_reliability.py` – סעיפים (1)–(5): Cumulative D-spectrum, Cumulative BIM-spectrum, חלוקה ל-3 קבוצות חשיבות, BIM ותוספת לאמינות מהספקטרום, ותוספת לאמינות ב-CMC.
+- `draw_network.py` – סעיף (6): ציור הרשת עם הטרמינלים וקבוצות החשיבות.
+- `results/` – פלט ההרצה, האיור ופלט הבדיקות.
+- `report/` – הדוח בעברית (PDF/DOCX).
+- `validation/verify_part_c.py` – בדיקות מול דוגמת ההרצאה ומול חישוב מדויק.
+
+הרצה: `python bim_spectrum_reliability.py > results/run_output.txt` ואז `python draw_network.py`.
